@@ -1,0 +1,15 @@
+<% return if replies.blank? %>
+<% replies.each do |reply| %>
+  <% indent = (depth || 1).to_i * 20 %>
+  <div class="reply-item" style="margin-left: <%= indent %>px; margin-bottom: 12px; padding: 8px; border-left: 3px solid #ddd; background-color: #f9f9f9; text-align: left;">
+    <div class="reply-header" style="font-weight: bold; margin-bottom: 6px;">
+      <%= h(reply.subject) %>
+      <span style="font-size: 0.85em; color: #666; font-weight: normal;"> - by <%= link_to_user(reply.author) %> on <%= format_time(reply.created_on) %></span>
+    </div>
+    <div class="reply-body wiki">
+      <%= textilizable(reply, :content, :attachments => reply.attachments) %>
+    </div>
+  </div>
+  <%# render children recursively with increased depth %>
+  <%= render :partial => 'boards/replies', :locals => { :replies => reply.children, :depth => depth + 1 } %>
+<% end %>
